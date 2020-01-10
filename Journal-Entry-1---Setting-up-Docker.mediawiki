@@ -1,0 +1,23 @@
+__TOC__
+
+== Introduction to Docker ==
+=== Objective ===
+Download docker and create a new image and container for the BCB420 Dockerfile
+
+Time estimated:  0.75h; taken 4 h; date started: 2020-01-10; date completed: 2020-01-10
+== Progress ==
+
+Installing Docker
+: Installation of Docker from https://hub.docker.com/?overlay=onboarding
+
+Clone from git 
+: Cloned docker using the command "git clone https://github.com/docker/doodle.git" to create a container later
+
+Building and tagging an image in docker
+: Running the build command to create a docker image for my container with the command "cd doodle/cheers2019 &&
+docker build -t tsmnbx/cheers2019 ."
+
+
+== Conclusion and outlook ==
+
+== Notes and References ==
