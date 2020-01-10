@@ -6,6 +6,6 @@ __TOC__
 * '''Link to course Repo:''' https://github.com/bcb420-2020/student_joshua
 
 == Journal Entries ==
-
+Journal entry #1 - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry-1---Setting-up-Docker Docker]
 
 == Insights ==
