@@ -26,8 +26,20 @@ Ran the example code isolated from the rest of my computer using the command "do
 Shared the image using the command "docker login &&
 docker push tsmnbx/cheers2019"
 
+====Creating the BCB420 Docker file container and image ====
+
+Cloned the repository using "git clone https://github.com/bcb420-2020/General_Course_Info.git"
+
+Built the container using the command "docker build -t tsmnbx/bcb420 ."
+Note: This step took a really long time to download the packages and files for the container
+
+Shared the image using the command "docker login && docker push tsmnbx/bcb420"
+
 
 
 == Conclusion and outlook ==
+*I was able to understand and install the docker and go through the tutorial to get a good feel of how Docker works, how to create a container and how to create an image.
+*I was surprised that I was able to troubleshoot on my own quite well when things didn't work
+*This is an important step as Docker was one of the first new things we learned in this course and will be vital when we work on our own datasets and need to use docker to make sure things run well since Docker allows us to run pipelines and other tools 
 
 == Notes and References ==
