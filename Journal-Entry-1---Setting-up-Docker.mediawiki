@@ -6,16 +6,26 @@ Download docker and create a new image and container for the BCB420 Dockerfile
 
 Time estimated:  0.75h; taken 4 h; date started: 2020-01-10; date completed: 2020-01-10
 == Progress ==
+====Going through the tutorial for docker found at [[https://hub.docker.com/?overlay=onboarding]]====
 
 Installing Docker
-: Installation of Docker from https://hub.docker.com/?overlay=onboarding
+: Installation of Docker from [[https://hub.docker.com/?overlay=onboarding]]
 
 Clone from git 
-: Cloned docker using the command "git clone https://github.com/docker/doodle.git" to create a container later
+: Cloned docker using the command "git clone https://github.com/docker/doodle.git" to create a container later I did this in my documents Folder
 
 Building and tagging an image in docker
 : Running the build command to create a docker image for my container with the command "cd doodle/cheers2019 &&
 docker build -t tsmnbx/cheers2019 ."
+
+
+Note: For some reason, the Docker.dmg file was not opening so it didn't install Docker, I restarted my computer and it fixed the issue allowing me to go through the previous steps particularly the last one successfully(I kept getting the error that docker command not recognized when I tried to run the previous command now I know why docker didn't install)
+
+Ran the example code isolated from the rest of my computer using the command "docker run -it --rm tsmnbx/cheers2019"
+
+Shared the image using the command "docker login &&
+docker push tsmnbx/cheers2019"
+
 
 
 == Conclusion and outlook ==
