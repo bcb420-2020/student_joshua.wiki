@@ -4,7 +4,7 @@ __TOC__
 === Objective ===
 Download docker and create a new image and container for the BCB420 Dockerfile
 
-Time estimated:  0.75h; taken 4 h; date started: 2020-01-10; date completed: 2020-01-10
+Time estimated:  0.75h; taken  1.5 h; date started: 2020-01-10; date completed: 2020-01-10
 == Progress ==
 ====Going through the tutorial for docker found at [[https://hub.docker.com/?overlay=onboarding]]====
 
