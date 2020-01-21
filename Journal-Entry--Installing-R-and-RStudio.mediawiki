@@ -1,0 +1,288 @@
+__TOC__
+
+== Installing R and RStudio ==
+=== Objective ===
+Review the basics behind R
+Time estimated:  0.5h; taken  0.66 h; date started: 2020-01-21; date completed: 2020-01-21
+== Progress ==
+
+
+;I didn’t install Rstudio because it was already on my computer from BCH441(Task 2 and 3)
+:See my course Journal entry from BCH441 <ref>Joshua Efe 2.2 Installing R and RStudio RPR-Installation http://steipe.biochemistry.utoronto.ca/abc/students/index.php/User:Joshua_Efe/BCH441-Journal#2.2_Installing_R_and_RStudio_.5BRPR-Installation.5D</ref>
+
+Information for this Journal entry is from <ref>Ruth Isserlin Your Course Journal
+ https://bcb420-2020.github.io/R_basics/r-install.htm</ref>
+:Read the information in the links [https://cran.r-project.org/web/packages/ Available Packages
+][https://cran.r-project.org/web/views/ CRAN Task Views
+] and [https://cran.r-project.org/web/views/Genetics.html CRAN Task View: Statistical Genetics]
+
+;Opened and read the [https://cran.r-project.org/web/packages/seqinr/index.html seqinr] info page and opened the  [https://cran.r-project.org/web/packages/seqinr/seqinr.pdf package page]
+:I already had downloaded seqinr from BCH441
+
+Code exercises and commands inspired by <ref>Ruth Isserlin Chapter 2 Installing R and RStudio https://bcb420-2020.github.io/R_basics/r-install.html#task-4</ref>
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R code below ...
+<div class="mw-collapsible-content">
+
+<source lang="R">
+> library()
+> search()
+ [1] ".GlobalEnv"        "tools:rstudio"     "package:stats"     "package:graphics" 
+ [5] "package:grDevices" "package:utils"     "package:datasets"  "package:methods"  
+ [9] "Autoloads"         "package:base"     
+> ?vignette
+> ?install.packages
+> library(help="seqinr")
+> install.packages("seqinr",repos="https://cran.rstudio.com/")
+trying URL 'https://cran.rstudio.com/bin/macosx/el-capitan/contrib/3.6/seqinr_3.6-1.tgz'
+Content type 'application/x-gzip' length 4152233 bytes (4.0 MB)
+"=================================================="
+downloaded 4.0 MB
+
+
+The downloaded binary packages are in
+	/var/folders/mh/gcs_71797dx5nslkdhs3dnw00000gn/T//RtmpJijbFA/downloaded_packages
+> library(seqinr)
+> ls("package:seqinr")
+  [1] "a"                       "aaa"                     "AAstat"                 
+  [4] "acnucclose"              "acnucopen"               "al2bp"                  
+  [7] "alllistranks"            "alr"                     "amb"                    
+ [10] "as.alignment"            "as.matrix.alignment"     "as.SeqAcnucWeb"         
+ [13] "as.SeqFastaAA"           "as.SeqFastadna"          "as.SeqFrag"             
+ [16] "autosocket"              "baselineabif"            "bma"                    
+ [19] "c2s"                     "cai"                     "cfl"                    
+ [22] "choosebank"              "circle"                  "clfcd"                  
+ [25] "clientid"                "closebank"               "col2alpha"              
+ [28] "comp"                    "computePI"               "con"                    
+ [31] "consensus"               "count"                   "countfreelists"         
+ [34] "countsubseqs"            "crelistfromclientdata"   "css"                    
+ [37] "dia.bactgensize"         "dia.db.growth"           "dist.alignment"         
+ [40] "dotchart.uco"            "dotPlot"                 "draw.oriloc"            
+ [43] "draw.rearranged.oriloc"  "draw.recstat"            "exseq"                  
+ [46] "extract.breakpoints"     "extractseqs"             "fastacc"                
+ [49] "gb2fasta"                "gbk2g2"                  "gbk2g2.euk"             
+ [52] "GC"                      "GC1"                     "GC2"                    
+ [55] "GC3"                     "GCpos"                   "get.db.growth"          
+ [58] "get.ncbi"                "getAnnot"                "getAnnot.default"       
+ [61] "getAnnot.list"           "getAnnot.logical"        "getAnnot.qaw"           
+ [64] "getAnnot.SeqAcnucWeb"    "getAnnot.SeqFastaAA"     "getAnnot.SeqFastadna"   
+ [67] "getAttributsocket"       "getFrag"                 "getFrag.character"      
+ [70] "getFrag.default"         "getFrag.list"            "getFrag.logical"        
+ [73] "getFrag.qaw"             "getFrag.SeqAcnucWeb"     "getFrag.SeqFastaAA"     
+ [76] "getFrag.SeqFastadna"     "getFrag.SeqFrag"         "getKeyword"             
+ [79] "getKeyword.default"      "getKeyword.list"         "getKeyword.logical"     
+ [82] "getKeyword.qaw"          "getKeyword.SeqAcnucWeb"  "getLength"              
+ [85] "getLength.character"     "getLength.default"       "getLength.list"         
+ [88] "getLength.logical"       "getLength.qaw"           "getLength.SeqAcnucWeb"  
+ [91] "getLength.SeqFastaAA"    "getLength.SeqFastadna"   "getLength.SeqFrag"      
+ [94] "getlistrank"             "getliststate"            "getLocation"            
+ [97] "getLocation.default"     "getLocation.list"        "getLocation.logical"    
+[100] "getLocation.qaw"         "getLocation.SeqAcnucWeb" "getName"                
+[103] "getName.default"         "getName.list"            "getName.logical"        
+[106] "getName.qaw"             "getName.SeqAcnucWeb"     "getName.SeqFastaAA"     
+[109] "getName.SeqFastadna"     "getName.SeqFrag"         "getNumber.socket"       
+[112] "getSequence"             "getSequence.character"   "getSequence.default"    
+[115] "getSequence.list"        "getSequence.logical"     "getSequence.qaw"        
+[118] "getSequence.SeqAcnucWeb" "getSequence.SeqFastaAA"  "getSequence.SeqFastadna"
+[121] "getSequence.SeqFrag"     "getTrans"                "getTrans.character"     
+[124] "getTrans.default"        "getTrans.list"           "getTrans.logical"       
+[127] "getTrans.qaw"            "getTrans.SeqAcnucWeb"    "getTrans.SeqFastadna"   
+[130] "getTrans.SeqFrag"        "getType"                 "gfrag"                  
+[133] "ghelp"                   "gln"                     "glr"                    
+[136] "gls"                     "is.SeqAcnucWeb"          "is.SeqFastaAA"          
+[139] "is.SeqFastadna"          "is.SeqFrag"              "isenum"                 
+[142] "isn"                     "kaks"                    "kdb"                    
+[145] "knowndbs"                "lseqinr"                 "modifylist"             
+[148] "move"                    "mv"                      "n2s"                    
+[151] "ncbi.fna.url"            "ncbi.gbk.url"            "ncbi.ptt.url"           
+[154] "ncbi.stats"              "oriloc"                  "parser.socket"          
+[157] "peakabif"                "permutation"             "pga"                    
+[160] "plot.SeqAcnucWeb"        "plotabif"                "plotladder"             
+[163] "plotPanels"              "pmw"                     "prepgetannots"          
+[166] "prettyseq"               "print.qaw"               "print.SeqAcnucWeb"      
+[169] "query"                   "quitacnuc"               "read.abif"              
+[172] "read.alignment"          "read.fasta"              "readBins"               
+[175] "readfirstrec"            "readPanels"              "readsmj"                
+[178] "rearranged.oriloc"       "recstat"                 "residuecount"           
+[181] "reverse.align"           "rho"                     "rot13"                  
+[184] "s2c"                     "s2n"                     "savelist"               
+[187] "SEQINR.UTIL"             "setlistname"             "splitseq"               
+[190] "stresc"                  "stutterabif"             "summary.SeqFastaAA"     
+[193] "summary.SeqFastadna"     "swap"                    "syncodons"              
+[196] "synsequence"             "tablecode"               "test.co.recstat"        
+[199] "test.li.recstat"         "translate"               "trimSpace"              
+[202] "uco"                     "ucoweight"               "where.is.this.acc"      
+[205] "words"                   "words.pos"               "write.fasta"            
+[208] "zscore"                 
+> ls("package:seqinr")
+  [1] "a"                       "aaa"                     "AAstat"                 
+  [4] "acnucclose"              "acnucopen"               "al2bp"                  
+  [7] "alllistranks"            "alr"                     "amb"                    
+ [10] "as.alignment"            "as.matrix.alignment"     "as.SeqAcnucWeb"         
+ [13] "as.SeqFastaAA"           "as.SeqFastadna"          "as.SeqFrag"             
+ [16] "autosocket"              "baselineabif"            "bma"                    
+ [19] "c2s"                     "cai"                     "cfl"                    
+ [22] "choosebank"              "circle"                  "clfcd"                  
+ [25] "clientid"                "closebank"               "col2alpha"              
+ [28] "comp"                    "computePI"               "con"                    
+ [31] "consensus"               "count"                   "countfreelists"         
+ [34] "countsubseqs"            "crelistfromclientdata"   "css"                    
+ [37] "dia.bactgensize"         "dia.db.growth"           "dist.alignment"         
+ [40] "dotchart.uco"            "dotPlot"                 "draw.oriloc"            
+ [43] "draw.rearranged.oriloc"  "draw.recstat"            "exseq"                  
+ [46] "extract.breakpoints"     "extractseqs"             "fastacc"                
+ [49] "gb2fasta"                "gbk2g2"                  "gbk2g2.euk"             
+ [52] "GC"                      "GC1"                     "GC2"                    
+ [55] "GC3"                     "GCpos"                   "get.db.growth"          
+ [58] "get.ncbi"                "getAnnot"                "getAnnot.default"       
+ [61] "getAnnot.list"           "getAnnot.logical"        "getAnnot.qaw"           
+ [64] "getAnnot.SeqAcnucWeb"    "getAnnot.SeqFastaAA"     "getAnnot.SeqFastadna"   
+ [67] "getAttributsocket"       "getFrag"                 "getFrag.character"      
+ [70] "getFrag.default"         "getFrag.list"            "getFrag.logical"        
+ [73] "getFrag.qaw"             "getFrag.SeqAcnucWeb"     "getFrag.SeqFastaAA"     
+ [76] "getFrag.SeqFastadna"     "getFrag.SeqFrag"         "getKeyword"             
+ [79] "getKeyword.default"      "getKeyword.list"         "getKeyword.logical"     
+ [82] "getKeyword.qaw"          "getKeyword.SeqAcnucWeb"  "getLength"              
+ [85] "getLength.character"     "getLength.default"       "getLength.list"         
+ [88] "getLength.logical"       "getLength.qaw"           "getLength.SeqAcnucWeb"  
+ [91] "getLength.SeqFastaAA"    "getLength.SeqFastadna"   "getLength.SeqFrag"      
+ [94] "getlistrank"             "getliststate"            "getLocation"            
+ [97] "getLocation.default"     "getLocation.list"        "getLocation.logical"    
+[100] "getLocation.qaw"         "getLocation.SeqAcnucWeb" "getName"                
+[103] "getName.default"         "getName.list"            "getName.logical"        
+[106] "getName.qaw"             "getName.SeqAcnucWeb"     "getName.SeqFastaAA"     
+[109] "getName.SeqFastadna"     "getName.SeqFrag"         "getNumber.socket"       
+[112] "getSequence"             "getSequence.character"   "getSequence.default"    
+[115] "getSequence.list"        "getSequence.logical"     "getSequence.qaw"        
+[118] "getSequence.SeqAcnucWeb" "getSequence.SeqFastaAA"  "getSequence.SeqFastadna"
+[121] "getSequence.SeqFrag"     "getTrans"                "getTrans.character"     
+[124] "getTrans.default"        "getTrans.list"           "getTrans.logical"       
+[127] "getTrans.qaw"            "getTrans.SeqAcnucWeb"    "getTrans.SeqFastadna"   
+[130] "getTrans.SeqFrag"        "getType"                 "gfrag"                  
+[133] "ghelp"                   "gln"                     "glr"                    
+[136] "gls"                     "is.SeqAcnucWeb"          "is.SeqFastaAA"          
+[139] "is.SeqFastadna"          "is.SeqFrag"              "isenum"                 
+[142] "isn"                     "kaks"                    "kdb"                    
+[145] "knowndbs"                "lseqinr"                 "modifylist"             
+[148] "move"                    "mv"                      "n2s"                    
+[151] "ncbi.fna.url"            "ncbi.gbk.url"            "ncbi.ptt.url"           
+[154] "ncbi.stats"              "oriloc"                  "parser.socket"          
+[157] "peakabif"                "permutation"             "pga"                    
+[160] "plot.SeqAcnucWeb"        "plotabif"                "plotladder"             
+[163] "plotPanels"              "pmw"                     "prepgetannots"          
+[166] "prettyseq"               "print.qaw"               "print.SeqAcnucWeb"      
+[169] "query"                   "quitacnuc"               "read.abif"              
+[172] "read.alignment"          "read.fasta"              "readBins"               
+[175] "readfirstrec"            "readPanels"              "readsmj"                
+[178] "rearranged.oriloc"       "recstat"                 "residuecount"           
+[181] "reverse.align"           "rho"                     "rot13"                  
+[184] "s2c"                     "s2n"                     "savelist"               
+[187] "SEQINR.UTIL"             "setlistname"             "splitseq"               
+[190] "stresc"                  "stutterabif"             "summary.SeqFastaAA"     
+[193] "summary.SeqFastadna"     "swap"                    "syncodons"              
+[196] "synsequence"             "tablecode"               "test.co.recstat"        
+[199] "test.li.recstat"         "translate"               "trimSpace"              
+[202] "uco"                     "ucoweight"               "where.is.this.acc"      
+[205] "words"                   "words.pos"               "write.fasta"            
+[208] "zscore"                 
+> ?seqinr::a
+> seqinr::a("Tyr")
+[1] "Y"
+> ?seqinr::words
+> #creates all the posible combinations of words from an alphabet with a given length
+> seqinr::words(3, c("A", "G", "C", "U"))
+ [1] "AAA" "AAG" "AAC" "AAU" "AGA" "AGG" "AGC" "AGU" "ACA" "ACG" "ACC" "ACU" "AUA" "AUG" "AUC"
+[16] "AUU" "GAA" "GAG" "GAC" "GAU" "GGA" "GGG" "GGC" "GGU" "GCA" "GCG" "GCC" "GCU" "GUA" "GUG"
+[31] "GUC" "GUU" "CAA" "CAG" "CAC" "CAU" "CGA" "CGG" "CGC" "CGU" "CCA" "CCG" "CCC" "CCU" "CUA"
+[46] "CUG" "CUC" "CUU" "UAA" "UAG" "UAC" "UAU" "UGA" "UGG" "UGC" "UGU" "UCA" "UCG" "UCC" "UCU"
+[61] "UUA" "UUG" "UUC" "UUU"
+> ?data
+> data(package="seqinr")
+> data(aaindex, package="seqinr")
+> ?aaindex 
+> aaindex$FASG890101
+$H
+[1] "FASG890101"
+
+$D
+[1] "Hydrophobicity index (Fasman, 1989)"
+
+$R
+[1] ""
+
+$A
+[1] "Fasman, G.D."
+
+$T
+[1] "Prediction of Protein Structure and the Principles of Protein Conformation"
+
+$J
+[1] "Plenum, New York 1989, page 457, Table XVII"
+
+$C
+[1] "MIYS990105    0.959  MIYS990103    0.957  MEIH800102    0.951MIYS990104    0.949  RACS770102    0.935  GUYH850101    0.934MIYS990102    0.929  MIYS990101    0.926  MEIH800101    0.919KRIW790101    0.914  GUYH850102    0.909  VINM940101    0.904KRIW790102    0.882  GUYH850104    0.872  RACS770101    0.872GRAR740102    0.872  CORJ870108    0.872  KARP850102    0.871OOBM770103    0.869  VINM940103    0.868  OOBM770101    0.868KRIW710101    0.865  KIDA850101    0.861  GUYH850103    0.860PUNT030102    0.853  PUNT030101    0.845  FUKS010104    0.844RACS770103    0.842  ROSM880102    0.839  JANJ780103    0.838VINM940102    0.836  PARJ860101    0.825  KUHL950101    0.821JANJ780101    0.813  FUKS010103    0.812  GUOD860101   -0.801DESM900101   -0.808  CORJ870105   -0.821  ROSM880105   -0.822PONP800106   -0.823  NADH010101   -0.838  CORJ870106   -0.841KYTJ820101   -0.844  CIDH920103   -0.846  CHOC760103   -0.849BASU050101   -0.856  JURD980101   -0.857  PLIV810101   -0.858BAEK050101   -0.859  CIDH920105   -0.860  ROBB790101   -0.860EISD860103   -0.863  CORJ870104   -0.865  CORJ870107   -0.871JANJ790102   -0.875  CORJ870103   -0.876  NADH010105   -0.877DESM900102   -0.879  BASU050102   -0.881  JANJ790101   -0.885CIDH920104   -0.903  JANJ780102   -0.903  MANP780101   -0.904PONP930101   -0.907  ZHOH040103   -0.910  FAUJ830101   -0.911PONP800108   -0.913  BASU050103   -0.915  CORJ870101   -0.921NISK800101   -0.923  MEIH800103   -0.924  CASG920101   -0.924WERD780101   -0.926  BIOV880102   -0.928  NADH010102   -0.929PONP800101   -0.932  PONP800103   -0.936  MIYS850101   -0.938PONP800102   -0.944  NADH010104   -0.944  NADH010103   -0.945NISK860101   -0.949  ROSG850102   -0.976  RADA880108   -0.977BIOV880101   -0.982"
+
+$I
+  Ala   Arg   Asn   Asp   Cys   Gln   Glu   Gly   His   Ile   Leu   Lys   Met   Phe   Pro   Ser 
+-0.21  2.11  0.96  1.36 -6.04  1.52  2.30  0.00 -1.23 -4.81 -4.68  3.88 -3.66 -4.65  0.75  1.74 
+  Thr   Trp   Tyr   Val 
+ 0.78 -3.32 -1.01 -3.50 
+
+> plot(aaindex$FASG890101$I,
++      aaindex$PONJ960101$I,
++      xlab="hydrophobicity", ylab="volume", type="n")
+> text(aaindex$FASG890101$I,
++      aaindex$PONJ960101$I,
++      labels=a(names(aaindex$FASG890101$I)))
+> seqinr::choosebank("swissprot")
+> mySeq <- seqinr::query("mySeq", "N=MBP1_YEAST")
+> mbp1 <- seqinr::getSequence(mySeq)
+> seqinr::closebank()
+> x <- seqinr::AAstat(mbp1[[1]])
+> barplot(sort(x$Compo), cex.names = 0.6)
+> 
+> 
+> 
+> # Use the following when installing a package so that no error is returned
+> if (! requireNamespace("seqinr", quietly=TRUE)) {
++     install.packages("seqinr")
++ }
+> library(help = seqinr)       # basic information
+> browseVignettes("seqinr")    # available vignettes
+No vignettes found by browseVignettes("seqinr")
+> data(package = "seqinr")     # available datasets
+> if (! requireNamespace("sos", quietly=TRUE)) {
++     install.packages("sos")
++ }
+> library(help = sos)       # basic information
+> browseVignettes("sos")    # available vignettes
+> 
+> sos::findFn("moving average")
+found 2035 matches;  retrieving 20 pages, 400 matches.
+2 3 4 5 6 7 8 9 10 
+11 12 13 14 15 16 17 18 19 20 
+
+Downloaded 400 links in 213 packages.
+Ignoring template.
+Warning messages:
+1: In file(templateFile, encoding = "utf-8", open = "r") :
+  file("") only supports open = "w+" and open = "w+b": using the former
+2: In print.packageSum(packageSum(x, title = titSum, ...)) :
+  Brew created a file of size 0
+> #this opened up this website "http://localhost:10760/session/file944156ed4cce.html"
+> #Ater it opened this website "http://localhost:10760/session/file94416fce639a.html"
+> #After it opened this website "http://127.0.0.1:10760/session/Rvig.944171a69630.html"
+> #(Ruth 2020)
+</source>
+
+</div>
+  </div>
+
+
+== Conclusion and outlook ==
+*This was fairy strait-forward a good introduction to what coding in R will be like and a review of how to use some basic R functions
+*In the future being able to properly install packages, learn about them and find useful one s will be crucial when we work on our datasets
+
+== Notes and References ==
+<references /> 
