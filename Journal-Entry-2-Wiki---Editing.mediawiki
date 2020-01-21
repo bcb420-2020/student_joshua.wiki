@@ -1,0 +1,29 @@
+__TOC__
+
+== Wiki Editing ==
+=== Objective ===
+Learn how to edit the wiki page
+Time estimated:  0.33h; taken  0.33h; date started: 2020-01-21; date completed: 2020-01-21
+== Progress ==
+
+Notes from <ref>Ruth Isserlin Wiki - Editing
+ https://bcb420-2020.github.io/General_course_prep/wiki.html</ref>
+
+;Formatting help for wiki can be found [https://meta.wikimedia.org/wiki/Help:Editing here]
+;Formatting for math can be found [https://meta.wikimedia.org/wiki/Help:Displaying_a_formula here]
+:A lot of the stuff that we used in BCH441 including templates and footers don’t work on github
+:You add the Copyright to the footer of your pages instead of adding it with the rest of your wiki edits using 
+
+“[![CC BY 4.0][cc-by-image]][cc-by] This copyrighted material is licensed under a [Creative Commons Attribution 4.0 International License][cc-by]. Follow the link to learn more.
+
+[cc-by]: http://creativecommons.org/licenses/by/4.0/
+[cc-by-image]: https://i.creativecommons.org/l/by/4.0/88x31.png
+[cc-by-shield]: https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg ”
+
+:Be sure to change editor mode to “MediaWiki”
+
+== Conclusion and outlook ==
+*This was a pretty start-forward read, a lot of this info was covered in BCH441; however some of the edits and things we do are different, but in many ways makes it a bit easier
+
+== Notes and References ==
+<references /> 
