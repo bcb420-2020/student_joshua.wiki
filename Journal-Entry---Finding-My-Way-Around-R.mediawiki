@@ -1,0 +1,371 @@
+__TOC__
+
+== Finding My way around R ==
+=== Objective ===
+To learn how to set up R, use the console and understand the basics behind R syntax
+Time estimated:  2.5hr; taken  <>; date started: 2020-02-01; date completed: 2020-02-01
+== Progress ==
+====Setting up R====
+
+;Projects
+:Opened and read about the projects feature of RStudio on this [https://support.rstudio.com/hc/en-us/articles/200526207-Using-Projects site]
+
+Went through task 5 and its exercises 
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R Code Output based on Exercises from <ref> Ruth Isserlin Chapter 3 Setup R to work with it https://bcb420-2020.github.io/R_basics/r-setup.html </ref>
+<div class="mw-collapsible-content">
+<source lang="R">
+
+> FibPrev <- 1L 
+> FibCurr <- 1L
+> for (i in 1:40) {
++     print(FibCurr / FibPrev, digits = 22)
++ tmp <- FibCurr
++     FibCurr <- FibPrev + FibCurr          # calculate the next Fibonacci number
++     FibPrev <- tmp                        # swap
++ }
+[1] 1
+[1] 2
+[1] 1.5
+[1] 1.666666666666666740682
+[1] 1.600000000000000088818
+[1] 1.625
+[1] 1.615384615384615418776
+[1] 1.619047619047619068766
+[1] 1.617647058823529437888
+[1] 1.618181818181818165669
+[1] 1.617977528089887595542
+[1] 1.618055555555555580227
+[1] 1.618025751072961426758
+[1] 1.61803713527851456
+[1] 1.618032786885245988273
+[1] 1.618034447821681931501
+[1] 1.618033813400125309201
+[1] 1.618034055727554099136
+[1] 1.618033963166706445946
+[1] 1.6180339985218032961
+[1] 1.618033985017357956337
+[1] 1.618033990175597125472
+[1] 1.618033988205324957832
+[1] 1.618033988957902069572
+[1] 1.618033988670443124036
+[1] 1.618033988780242626859
+[1] 1.618033988738303063926
+[1] 1.618033988754322471948
+[1] 1.61803398874820358877
+[1] 1.618033988750540830281
+[1] 1.61803398874964821097
+[1] 1.618033988749989049438
+[1] 1.6180339887498589313
+[1] 1.618033988749908669291
+[1] 1.618033988749889573455
+[1] 1.618033988749896900927
+[1] 1.618033988749894014347
+[1] 1.61803398874989512457
+[1] 1.618033988749894680481
+[1] 1.618033988749894902526
+> print((1 + sqrt(5)) / 2, digits = 22)
+[1] 1.618033988749894902526
+> #    Given F[k] and F[k + 1]:
+> #        F_2k   == F_k * ((2 * F_k+1) - F_k)
+> #        F_2k+1 == F_k^2 + F_k+1^2
+> FibPrev <- 1L    # assign integer 1
+> FibCurr <- 1L
+> for (i in 1:7) {
++     print(FibCurr / FibPrev, digits = 22) # approximate phi as the ratio of
++     # two successive Fibonacci numbers
++     Fk  <- FibPrev
++     Fk1 <- FibCurr
++     FibPrev <- Fk * ((2 * Fk1) - Fk)  # calculate F_2k
++     FibCurr <- Fk^2 + Fk1^2           # calculate F_2k+1
++ }
+[1] 1
+[1] 2
+[1] 1.666666666666666740682
+[1] 1.619047619047619068766
+[1] 1.618034447821681931501
+[1] 1.618033988749989049438
+[1] 1.618033988749894902526
+> print((1 + sqrt(5)) / 2, digits = 22)
+[1] 1.618033988749894902526
+> Sys.Date()
+[1] "2020-02-01"
+> Sys.Date() + 1
+[1] "2020-02-02"
+> seq(0, length.out = 5, by = 5)
+[1]  0  5 10 15 20
+> Sys.Date() + 1 + seq(0, length.out = 5, by = 5)
+[1] "2020-02-02" "2020-02-07" "2020-02-12" "2020-02-17" "2020-02-22"
+> ?strptime
+> # Get into the habit to decompose R expressions and analyze what the individual
+> # components, how they are nested, and how they work together.
+> format(Sys.Date() + 1 + seq(0, length.out = 5, by = 5), "%a")
+[1] "Sun" "Fri" "Wed" "Mon" "Sat"
+> # =    3  Files, and the working directory
+> list.files()
+ [1] "anniversary.R"               "CCgenes.RData"               "clustering.R"               
+ [4] "dimensionReduction.R"        "enrichment.R"                "Jaitin_2014-table_S3.csv"   
+ [7] "nlsBestFitResults.RData"     "nlsParams.RData"             "parameterSpace.R"           
+[10] "plasmidData.tsv"             "plottingIntro.R"             "R_Exercise-BasicSetup.R"    
+[13] "R_Exercise-BasicSetup.Rproj" "README.md"                   "scriptTemplate.R"           
+[16] "similarityByCorrelation.R"   "subsettingPractice.R"        "t36.RDat"                   
+[19] "tempAnomaly.R"               "ygData.RData"                "ygProfiles.RData"           
+> getwd()
+[1] "/Users/joshuaefe/Documents/COURSES(Winter 2020)/BCB420/R_Exercise-BasicSetup"
+> setwd("~/Documents/COURSES(Winter 2020)/BCB420/R_Exercise-BasicSetup")
+> list.files()
+ [1] "anniversary.R"               "CCgenes.RData"               "clustering.R"               
+ [4] "dimensionReduction.R"        "enrichment.R"                "Jaitin_2014-table_S3.csv"   
+ [7] "nlsBestFitResults.RData"     "nlsParams.RData"             "parameterSpace.R"           
+[10] "plasmidData.tsv"             "plottingIntro.R"             "R_Exercise-BasicSetup.R"    
+[13] "R_Exercise-BasicSetup.Rproj" "README.md"                   "scriptTemplate.R"           
+[16] "similarityByCorrelation.R"   "subsettingPractice.R"        "t36.RDat"                   
+[19] "tempAnomaly.R"               "ygData.RData"                "ygProfiles.RData"           
+> 4  Change some code and save the change
+Error: unexpected symbol in "4  Change"
+> turns <- 1.5                                 # number of turns to plot
+> p <- seq(0, (turns * 2 * pi),
++          length.out = round(turns * 100))    # intervals, in radians
+> p
+  [1] 0.00000000 0.06325354 0.12650709 0.18976063 0.25301417 0.31626772 0.37952126 0.44277480
+  [9] 0.50602835 0.56928189 0.63253543 0.69578898 0.75904252 0.82229606 0.88554961 0.94880315
+ [17] 1.01205669 1.07531024 1.13856378 1.20181732 1.26507087 1.32832441 1.39157795 1.45483150
+ [25] 1.51808504 1.58133858 1.64459213 1.70784567 1.77109921 1.83435276 1.89760630 1.96085984
+ [33] 2.02411339 2.08736693 2.15062047 2.21387402 2.27712756 2.34038110 2.40363465 2.46688819
+ [41] 2.53014173 2.59339528 2.65664882 2.71990236 2.78315591 2.84640945 2.90966299 2.97291654
+ [49] 3.03617008 3.09942362 3.16267717 3.22593071 3.28918425 3.35243780 3.41569134 3.47894488
+ [57] 3.54219843 3.60545197 3.66870551 3.73195906 3.79521260 3.85846615 3.92171969 3.98497323
+ [65] 4.04822678 4.11148032 4.17473386 4.23798741 4.30124095 4.36449449 4.42774804 4.49100158
+ [73] 4.55425512 4.61750867 4.68076221 4.74401575 4.80726930 4.87052284 4.93377638 4.99702993
+ [81] 5.06028347 5.12353701 5.18679056 5.25004410 5.31329764 5.37655119 5.43980473 5.50305827
+ [89] 5.56631182 5.62956536 5.69281890 5.75607245 5.81932599 5.88257953 5.94583308 6.00908662
+ [97] 6.07234016 6.13559371 6.19884725 6.26210079 6.32535434 6.38860788 6.45186142 6.51511497
+[105] 6.57836851 6.64162205 6.70487560 6.76812914 6.83138268 6.89463623 6.95788977 7.02114331
+[113] 7.08439686 7.14765040 7.21090394 7.27415749 7.33741103 7.40066457 7.46391812 7.52717166
+[121] 7.59042520 7.65367875 7.71693229 7.78018583 7.84343938 7.90669292 7.96994646 8.03320001
+[129] 8.09645355 8.15970709 8.22296064 8.28621418 8.34946772 8.41272127 8.47597481 8.53922835
+[137] 8.60248190 8.66573544 8.72898898 8.79224253 8.85549607 8.91874961 8.98200316 9.04525670
+[145] 9.10851024 9.17176379 9.23501733 9.29827087 9.36152442 9.42477796
+> plot(exp(0.3061868562 * p) * cos(p),         # x-coordinates
++      exp(0.3061868562 * p) * sin(p),         # y-coordinates
++      type = "l", col = "#CC0000",            # draw as a red line
++      xaxt = "n", yaxt = "n",                 # turn tick-marks off
++      xlab = "", ylab = "",                   # turn axis labels off
++      asp = 1.0)                              # plot with 1:1 aspect ratio
+> abline(v = 0, col = "#E6EEFF")               # add pale-blue vertical ...
+> abline(h = 0, col = "#E6EEFF")               # ... and horizontal line
+> turns <-
++ 2.75
+> p <- seq(0, (turns * 2 * pi),
++          length.out = round(turns * 100))    # intervals, in radians
+> plot(exp(0.3061868562 * p) * cos(p),         # x-coordinates
++      exp(0.3061868562 * p) * sin(p),         # y-coordinates
++      type = "l", col = "#CC0000",            # draw as a red line
++      xaxt = "n", yaxt = "n",                 # turn tick-marks off
++      xlab = "", ylab = "",                   # turn axis labels off
++      asp = 1.0)                              # plot with 1:1 aspect ratio
+> abline(v = 0, col = "#E6EEFF")               # add pale-blue vertical ...
+> abline(h = 0, col = "#E6EEFF")               # ... and horizontal line
+> #   - Selecting text and typing a quotation mark quotes the text. This also
+> #     works with single quotation marks, parentheses, square brackets
+> #     and curly braces.
+> \n
+Error: unexpected input in "\"
+> #   - Typing a newline character automatically indents the following line.
+> #
+> #   - Typing a newline inside a comment automatically prefixes the line
+> #     with a comment character.
+> #
+> #   - Typing the first three letters of a variable or function name lists
+> #     possible choices to autocomplete. Use the arrow keys to select, hit
+> #     <enter> or <tab> to execute. Note that this is not case sensitive.
+> #     Autocomplete is therefore especially useful if you are not sure about
+> #     the correct case. Try it: type  Tur  and you should get the variable
+> #     "turns" selected.
+#(Ruth 2020)
+
+</source>
+ </div>
+ </div>
+[https://bcb420-2020.github.io/R_basics/r-setup.html Ruth Isserlin]
+
+
+
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+Task around the Workspace output  from <ref> Ruth Isserlin Chapter 3 Setup R to work with it https://bcb420-2020.github.io/R_basics/r-setup.html </ref>
+<source lang="R">
+> getwd()
+[1] "/Users/joshuaefe/Documents/COURSES(Winter 2020)/BCB420/R_Exercise-BasicSetup"
+> setwd("/Users/joshuaefe/Documents/COURSES(Winter 2020)/BCB420/R_Exercise-BasicSetup")
+> getwd()
+[1] "/Users/joshuaefe/Documents/COURSES(Winter 2020)/BCB420/R_Exercise-BasicSetup"
+> list.files()
+ [1] "anniversary.R"               "CCgenes.RData"               "clustering.R"               
+ [4] "dimensionReduction.R"        "enrichment.R"                "Jaitin_2014-table_S3.csv"   
+ [7] "nlsBestFitResults.RData"     "nlsParams.RData"             "parameterSpace.R"           
+[10] "plasmidData.tsv"             "plottingIntro.R"             "R_Exercise-BasicSetup.R"    
+[13] "R_Exercise-BasicSetup.Rproj" "README.md"                   "Rplot getting ready.png"    
+[16] "scriptTemplate.R"            "similarityByCorrelation.R"   "subsettingPractice.R"       
+[19] "t36.RDat"                    "tempAnomaly.R"               "ygData.RData"               
+[22] "ygProfiles.RData"           
+> 
+> ?Startup
+> ls()
+ [1] "FibCurr"    "FibPrev"    "Fk"         "Fk1"        "i"          "init"       "objectInfo"
+ [8] "p"          "tmp"        "turns"     
+> a <-3
+> b<-4
+> c <- sqrt(a^2 + b^2)
+> ls()
+ [1] "a"          "b"          "c"          "FibCurr"    "FibPrev"    "Fk"         "Fk1"       
+ [8] "i"          "init"       "objectInfo" "p"          "tmp"        "turns"     
+> save(a, file = "tmp.RData")
+> rm(a)
+> ls()
+ [1] "b"          "c"          "FibCurr"    "FibPrev"    "Fk"         "Fk1"        "i"         
+ [8] "init"       "objectInfo" "p"          "tmp"        "turns"     
+> load("tmp.RData")
+> ls()
+ [1] "a"          "b"          "c"          "FibCurr"    "FibPrev"    "Fk"         "Fk1"       
+ [8] "i"          "init"       "objectInfo" "p"          "tmp"        "turns"     
+> 
+> #Can use output of ls as input to rm
+> ?rm
+> rm(list=setdiff(ls(), "task_counter"))
+> ls()
+character(0)
+#(Ruth 2020)
+</source>
+ </div>
+[https://bcb420-2020.github.io/R_basics/r-setup.html Ruth Isserlin]
+
+====	R console and scripts====
+
+:Can execute code using source(“”) command
+:Mess around with code and document process in R scripts is a good way to develop
+
+====R help==== 
+Notes from <ref> Ruth Isserlin Chapter 5 Getting help for R https://bcb420-2020.github.io/R_basics/r-help.html </ref>
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+Help in RStudio 
+<source lang="R">
+
+> help(rnorm)
+> ?rnorm
+> ?binom
+No documentation for ‘binom’ in specified packages and libraries:
+you could try ‘??binom’
+> ??binom
+> apropos("med")
+[1] ".rs.emptyNamedList"     ".rs.getThemeDirFromUrl" ".rs.namedVectorAsList" 
+[4] "elNamed"                "elNamed<-"              "median"                
+[7] "median.default"         "medpolish"              "runmed"                
+> #?? and apropos help find something with that name and ? & help() help find what that thing actually does if its already known
+> apropos("med$") # all func that end with the given string
+[1] "elNamed" "runmed" 
+> ?"+"
+> ?"~"
+> ?"["
+> ?"%in"
+No documentation for ‘%in’ in specified packages and libraries:
+you could try ‘??%in’
+> ?"%in%"
+> apropos(“^med”)
+Error: unexpected input in "apropos("
+> apropos(“^MED”)
+Error: unexpected input in "apropos("
+> apropos("^med") # all func that end with the given string
+[1] "median"         "median.default" "medpolish"     
+> apropos("^MED") # all func that begin with a given string(same for above)
+[1] "median"         "median.default" "medpolish"     
+> #not case sensative
+#(Ruth 2020)
+
+</source>
+ </div>
+ </div>
+
+[https://bcb420-2020.github.io/R_basics/r-help.html Ruth Isserlin]
+
+:Reviewed how to create a reproducible example 
+
+====Basic R Syntax====
+
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R Syntax Review Code output
+<div class="mw-collapsible-content">
+<source lang="R">
+> 5
+[1] 5
+> 5 + 3
+[1] 8
+> 5 + 1/2
+[1] 5.5
+> 2^3
+[1] 8
+> 8 ^(1/3)
+[1] 2
+> 7 %% 2 #Modulo operation, remainder from division
+[1] 1
+> 7 %/% 2 #Integer division
+[1] 3
+> TRUE
+[1] TRUE
+> FALSE
+[1] FALSE
+> !TRUE
+[1] FALSE
+> ! FALSE
+[1] TRUE
+> 1 ==2
+[1] FALSE
+> 1!=2
+[1] TRUE
+> TRUE & TRUE
+[1] TRUE
+> TRUE | FALSE
+[1] TRUE
+> !(FALSE | (! FALSE))
+[1] FALSE
+> num <- c(1,2,3,4,5)
+> num
+[1] 1 2 3 4 5
+> lastNum <-tail(num,1) #gives the last sepcfied number of elements in a vector
+> #I mean it returns the last ones
+> #observe
+> lastNum
+[1] 5
+> num <-sample(1:20,5)
+> print(num)
+[1] 16  6  4  9  5
+> num <-sample(1:20,5)
+> print(num)
+[1] 10 15 19 18  2
+> 
+> lastNum < 6 |lastNum > 10
+[1] TRUE
+> lastNum < 20 |lastNum >= 10
+[1] TRUE
+>  ?make.names
+> ?reserved
+> stripes <- c("red", "grey")
+> hist(rnomr(200), col=stripes)
+Error in rnomr(200) : could not find function "rnomr"
+> hist(rnorm(200), col=stripes)
+#(Ruth 2020)
+</source>
+ </div>
+
+[https://bcb420-2020.github.io/R_basics/r-snytax.html Ruth Isserlin]
+
+
+== Conclusion and outlook ==
+*I have seen a lot of this before in BCH441 and it was a good review to make sure I have solidified my knowledge of R
+*It was pretty strait-forward to go through the basics but it was vitally important because in this course we are now going to be looking at and analyzing a data set
+
+== Notes and References ==
+<references /> 
