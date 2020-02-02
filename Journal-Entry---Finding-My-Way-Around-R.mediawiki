@@ -3,7 +3,7 @@ __TOC__
 == Finding My way around R ==
 === Objective ===
 To learn how to set up R, use the console and understand the basics behind R syntax
-Time estimated:  2.5hr; taken  <>; date started: 2020-02-01; date completed: 2020-02-01
+Time estimated:  2.5hr; taken  1.0hr; date started: 2020-02-01; date completed: 2020-02-01
 == Progress ==
 ====Setting up R====
 
