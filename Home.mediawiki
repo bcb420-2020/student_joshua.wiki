@@ -10,6 +10,6 @@ __TOC__
 Journal entry #1 - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry-1---Setting-up-Docker Docker]
 
 Journal entry #2 - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry-2-Wiki---Editing Wiki-Editing]
-===R Basics===
+===R Units===
 Journal entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry--Installing-R-and-RStudio Installing R and RStudio]
 == Insights ==
