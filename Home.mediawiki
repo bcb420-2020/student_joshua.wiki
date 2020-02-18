@@ -12,4 +12,6 @@ Journal entry #1 - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-E
 Journal entry #2 - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry-2-Wiki---Editing Wiki-Editing]
 ===R Units===
 Journal entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry--Installing-R-and-RStudio Installing R and RStudio]
+
+Journal entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry---Finding-My-Way-Around-R Finding My Way Around R]
 == Insights ==
