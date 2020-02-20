@@ -18,4 +18,9 @@ Journal entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entr
 === Course Progress ===
 Journal Entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry---DOCKER-Part-2 Docker Part 2]
 
+Journal Entry - [https://github.com/bcb420-2020/student_joshua/wiki/Assignment-1-Revision Assignment 1 Revision]
+
+Journal Entry - [https://github.com/bcb420-2020/student_joshua/wiki/KAAS-(KEGG-Automatic-Annotation-Server) Homework 1 KAAS(KEGG-Automatic-Annotation-Server)]
+
+
 == Insights ==
