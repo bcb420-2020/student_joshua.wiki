@@ -13,7 +13,7 @@ Time estimated:  0.5h; taken 0.75; date started: 2020-02-20; date completed: 202
 
  docker pull risserlin/bcb420-base-image
 
-:If you run first command it will automatically get the image from the Docker server
+:If you run the first command it will automatically get the image from the Docker server
 
 ;How does one use docker and open a Rstudio instance in your browser?
 :First have to create a Docker volume using the command
@@ -31,7 +31,7 @@ Time estimated:  0.5h; taken 0.75; date started: 2020-02-20; date completed: 202
  docker: invalid reference format: repository name must be lowercase.
  See 'docker run --help'.
 
-
+====Tring to get Around Path Name Issues====
 :So tired a trick, replace the file path with “$(pwd)”  and it should work …it didn’t
 
  mymachine:docker username$ docker run -e PASSWORD=qwerty -v $(“pwd”):/home/rstudio/projects> -p 
@@ -78,7 +78,7 @@ Time estimated:  0.5h; taken 0.75; date started: 2020-02-20; date completed: 202
  name, only "[a-zA-Z0-9][a-zA-Z0-9_.-]" are allowed. If you intended to pass a host directory, use 
  absolute path.
  See 'docker run --help'.
-
+====Virtual Link Creation====
 :Not sure why  “$(pwd)” doesn’t work but we can try another trick!
 :Create a virtual link that acts as a pointer to the directory I’m trying to create a volume for using
  ln -s
@@ -140,15 +140,18 @@ the idea here is press tab(autocomplete) so you get the path name to account for
 :In the permissions line the first letter stats if its a file(-) or a directory (d)
 :example
  drwx------@ 23 username  staff      736  5 Feb 10:19 Dropbox
-:first d shows its a directory
-:I leaned that it can also show if its a link(l) as it was for the virtual link we created 
+:First "d" in the permissions string means this is a directory
+:I learned that it can also show if its a link(l) as it was for the virtual link we created 
   lrwxr-xr-x   1 username  staff       62 20 Feb 11:50 fake_docker_link -> 
  /Users/username/DOCUMENTS/COURSES(Winter 2020)/BCB420//docker
 
-:So finally there is a virtual link fake_docker_link that we can use
+:So finally there is a virtual link fake_docker_link that we can use 
+
+====Finally Creating Docker Volume====
 :So now run the command 
 
-“docker run -e PASSWORD=qwerty -v /Users/username/fake_docker_link:/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image”
+ docker run -e PASSWORD=qwerty -v /Users/username/fake_docker_link:/home/rstudio/projects -p 
+ 8787:8787 risserlin/bcb420-base-image”
 
 :To create the docker volume which you can run anywhere because the absolute path names were used
 
