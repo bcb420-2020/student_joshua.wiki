@@ -16,6 +16,6 @@ Journal entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entr
 Journal entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry---Finding-My-Way-Around-R Finding My Way Around R]
 
 === Course Progress ===
-Journal Entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry---DOCKER-Part-2 DOCKER Part 2]
+Journal Entry - [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry---DOCKER-Part-2 Docker Part 2]
 
 == Insights ==
