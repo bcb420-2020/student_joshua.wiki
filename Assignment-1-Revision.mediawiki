@@ -1,0 +1,32 @@
+__TOC__
+
+== Assignment 1 Revision==
+=== Objective ===
+To fix my initial A1 Assignment
+Time estimated:  3h; taken  h; date started: 2020-01-21; date completed:
+== Progress ==
+
+:My initial dataset only contained two “samples” and the file that I got from GEO only had summarized data(Basically they did A1 already and this is their file)
+
+:I could ask for the raw experimental values for samples and control and reference the paper they are talking about sample level data
+
+:Samples is number of runs they have done for each condition not number of genes tested for
+
+:Technical replicates the number of runs(the same condition they did again)
+:Biological replicates number of conditions(like a control condition and a test condition)
+
+:Although my initial data had HUGO values it didn’t have enough samples
+
+:Also in my initial analysis I kept getting what I thought were dates in replicates(MAR 1st), but turns out they opened the file in Excel which changed the gene MAR1 into a date March 1st.<ref> Glyn Moody Using Spreadsheets In Bioinformatics Can Corrupt Data, Changing Gene Names Into Dates
+ https://www.techdirt.com/articles/20140727/03133828025/using-spreadsheets-bioinformatics-can-corrupt-data-changing-gene-names-into-dates.shtml</ref>
+
+:Turns out Excel is really bad for bioinformatics <ref>Jason Karaian Years of genomics research is riddled with errors thanks to a bunch of botched Excel spreadsheets
+ https://qz.com/768334/years-of-genomics-research-is-riddled-with-errors-thanks-to-a-bunch-of-botched-excel-spreadsheets/</ref> <ref>  Barry R Zeeberg et al Mistaken Identifiers: Gene name errors can be introduced inadvertently when using Excel in bioinformatics https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-5-80</ref>  <ref>Mark Ziemann
+ et al Gene name errors are widespread in the scientific literature
+ https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7</ref>
+
+== Conclusion and outlook ==
+*
+
+== Notes and References ==
+<references /> 
