@@ -104,7 +104,8 @@ Time estimated:  0.5h; taken 0.75; date started: 2020-02-20; date completed: 202
 
 :This almost worked but the . notation was not recognized so we had to remove both the docker file where we wanted to build the volume and the fake_docker_link and redo it
 
-:This time ran “ln -s /Users/username/DOCUMENTS/COURSES\(Winter\ 2020\)/BCB420//docker fake_docker_link”
+:This time ran 
+ ln -s /Users/username/DOCUMENTS/COURSES\(Winter\ 2020\)/BCB420//docker fake_docker_link
 
 :To get this exact path ran tab after “COURSES” and (Winter\ 2020\)/BCB420
 the idea here is press tab(autocomplete) so you get the path name to account for the special charters like space so the command doesn’t give you an error(This is why computer scientist often don’t uses spaces or other character in their file and directory names)
