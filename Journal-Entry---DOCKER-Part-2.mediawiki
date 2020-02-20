@@ -32,7 +32,7 @@ Time estimated:  0.5h; taken 0.75; date started: 2020-02-20; date completed: 202
  See 'docker run --help'.
 
 ====Tring to get Around Path Name Issues====
-:So tired a trick, replace the file path with “$(pwd)”  and it should work …it didn’t
+:So tired a trick, replace the file path with “$(pwd)”  and it should work . . . it didn’t
 
  mymachine:docker username$ docker run -e PASSWORD=qwerty -v $(“pwd”):/home/rstudio/projects> -p 
  8787:8787 risserlin/bcb420-base-image 
@@ -83,7 +83,7 @@ Time estimated:  0.5h; taken 0.75; date started: 2020-02-20; date completed: 202
 :Create a virtual link that acts as a pointer to the directory I’m trying to create a volume for using
  ln -s
 
-:The man page for ln was checked and used . notation as the representation for the directory we wanted. The dirctory that we wanted to point to “/Users/username/DOCUMENTS/COURSES(Winter 2020)/BCB420/docker” will be pointed to by a directory called fake_docker_link that is created when we run “ln -s fake_docker_link”
+:The man page for ln was checked and used "." notation as the representation for the directory we wanted. The directory that we wanted to point to “/Users/username/DOCUMENTS/COURSES(Winter 2020)/BCB420/docker” will be pointed to by a directory called fake_docker_link that is created when we run “ln -s fake_docker_link”
 
  mymachine:docker username$ man ln
  mymachine:docker username$ ln -s . /Users/username/fake_docker_link
@@ -138,11 +138,11 @@ the idea here is press tab(autocomplete) so you get the path name to account for
  drwxr-xr-x   2 username  staff       64 14 Sep  2017 node_modules
  drwxr-xr-x  10 username  staff      320 31 Jul  2019 tmp
 
-:In the permissions line the first letter stats if its a file(-) or a directory (d)
+:In the permissions line the first letter stats if its a file("-") or a directory ("d")
 :example
  drwx------@ 23 username  staff      736  5 Feb 10:19 Dropbox
 :First "d" in the permissions string means this is a directory
-:I learned that it can also show if its a link(l) as it was for the virtual link we created 
+:I learned that it can also show if its a link("l") as it was for the virtual link we created 
   lrwxr-xr-x   1 username  staff       62 20 Feb 11:50 fake_docker_link -> 
  /Users/username/DOCUMENTS/COURSES(Winter 2020)/BCB420//docker
 
