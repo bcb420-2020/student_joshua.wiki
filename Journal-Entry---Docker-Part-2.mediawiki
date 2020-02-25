@@ -152,7 +152,7 @@ the idea here is press tab(autocomplete) so you get the path name to account for
 :So now run the command 
 
  docker run -e PASSWORD=qwerty -v /Users/username/fake_docker_link:/home/rstudio/projects -p 
- 8787:8787 risserlin/bcb420-base-image”
+ 8787:8787 risserlin/bcb420-base-image
 
 :To create the docker volume which you can run anywhere because the absolute path names were used
 
