@@ -31,7 +31,7 @@ Time estimated:  0.5h; taken 0.75; date started: 2020-02-20; date completed: 202
  docker: invalid reference format: repository name must be lowercase.
  See 'docker run --help'.
 
-====Tring to get Around Path Name Issues====
+====Trying to get Around Path Name Issues====
 :So tired a trick, replace the file path with “$(pwd)”  and it should work . . . it didn’t
 
  mymachine:docker username$ docker run -e PASSWORD=qwerty -v $(“pwd”):/home/rstudio/projects> -p 
