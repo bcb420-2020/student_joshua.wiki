@@ -22,5 +22,6 @@ Journal Entry - [https://github.com/bcb420-2020/student_joshua/wiki/Assignment-1
 
 Journal Entry - [https://github.com/bcb420-2020/student_joshua/wiki/KAAS-(KEGG-Automatic-Annotation-Server) Homework 1 KAAS(KEGG-Automatic-Annotation-Server)]
 
+Journal Entry -[https://github.com/bcb420-2020/student_joshua/wiki/Homework-2-Enrichment-Analysis Homework 2 Enrichment Anyalsis]
 
 == Insights ==
