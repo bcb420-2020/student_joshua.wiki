@@ -148,7 +148,7 @@ the idea here is press tab(autocomplete) so you get the path name to account for
 
 :So finally there is a virtual link fake_docker_link that we can use 
 
-====Finally Creating Docker Volume====
+====Finally Creating Docker Volume and Running RStudio in the Browser====
 :So now run the command 
 
  docker run -e PASSWORD=qwerty -v /Users/username/fake_docker_link:/home/rstudio/projects -p 
@@ -156,7 +156,8 @@ the idea here is press tab(autocomplete) so you get the path name to account for
 
 :To create the docker volume which you can run anywhere because the absolute path names were used
 
-:Now run on the browser as http://localhost:8787/
+:Now run on the browser as 
+ http://localhost:8787/
 :username is rstudio and the password is whatever you set as password in my case it is qwerty
 :This will allow you to run Rstudio in the browser which was the goal of this project
 
