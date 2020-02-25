@@ -48,13 +48,13 @@ To answer the next question I had to alter the number returned genesets
 :Based on the the large amount of genesets that we got from the query that resulted in immune related genes,(except for the Wiki pathways) I would say this list represents the immunoreactive subtype.
 
 ;6. Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with in g:profiler?
-:Under query info under the included list the gene id ENSG00000105967 does show up and is anootated.
+:Under query info under the included list the gene id ENSG00000105967 does show up and is annotated.Under detailed results, you can see which terms it shows up under(It only showed up in the Go biological processes and there were 13 pages to look through, I couldn't seem to find a faster or more efficient method to find the terms it was under).It is associated with the terms "response to stimulus","response to stress","cellular response to stimulus","positive regulation of biological process", "positive regulation of cellular process", "negative regulation of biological process", "negative regulation of cellular process","positive regulation of cellular metabolic process", "positive regulation of nitrogen compound metabolic process", "positive regulation of metabolic process", and "positive regulation of macromolecule metabolic process". 
 
 
 == Conclusion and outlook ==
 *This was an interesting assignment, it required me figure out how the g:proflier worked, but it was interesting to see that if you get a random text file with a list of gens you can actually learn a lot about the gens represented.
 
-*Reactome and Go were similar when it came to results but the Wiki pathways diverged quite a bit in both number of genes and it wasn’t effect when I changed the number of genesets returned.
+*Reactome and Go were similar when it came to results but the Wiki pathways diverged quite a bit in both numbers of genes and it didn't affect when I changed the number of genesets returned. Go had the most by far and Reactome didn't have nearly as many and wiki doesn't have that many genes.
 
 *In the future understanding the use of tools such as g;profler can help with enrichment analysis on data.
 
