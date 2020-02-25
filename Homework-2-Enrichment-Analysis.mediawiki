@@ -1,0 +1,63 @@
+__TOC__
+
+== Homework Enrichment Analysis==
+=== Objective ===
+To practice enrichment analysis and get a feel fo the information it can give us
+Time estimated:  0.5h; taken ; date started: 2020-02-25; date completed: 2020-02-25
+== Progress ==
+
+=== Running the Query ===
+;The Enrichment Analysis 
+:Using the file [https://github.com/bcb420-2020/Student_Wiki/blob/master/genelist.txt genelist.txt]
+:I ran an enrichment analysis using [https://biit.cs.ut.ee/gprofiler/gost g:profiler] using g:GOSt for functional profiling 
+:I used the parameters: 
+:Data sources :Go biologoical process(under Gene Ontology), Reactome, and Wiki pathways(both under biological pathways)
+:Multiple hypothesis testing - Benjamini hochberg(This is under Advanced options under the parameter that says significance threshold, which allows for the multiple hypothesis testing) <ref>Welcome to g:Profiler https://biit.cs.ut.ee/gprofiler/page/docs#significance_threhshold</ref>
+
+
+:I uploaded the file and ran the Query
+
+
+===QandA===
+To find the answers to the questions had to click the detailed results tab for inforamtion
+
+;1. What is the top term returned in each data source?
+
+:Immune Response was the top term found in the Go biologoical process
+:Immune System was the term found in the Reactome
+:TYROBP Causal Network was the top term found in the Wiki pathways
+
+;2. How many genes are in each of the above genesets returned? (hint, in the Detailed results tab of g:profiler results if you click on the arrows next to the stats heading you will be able to see the number of genes in a term, number of genes in your query and number of genes in your query that are also in your term)
+:Note: genesets are what the terms that returned refer to and are the leftmost column in the detailed results
+:In the Immune Response there are 2286 total genes
+:In Immune System there there are 2146 total genes 
+:In TYROBP Causal Network there are 61 total genes
+
+;3. How many genes from our query are found in the above genesets?
+:In the Immune Response in the Go biological process there were 280 genes that were in query that that were in the term.
+:In Immune System there were 217 genes that were in Reactome 
+:In TYROBP Causal Network there were only 27 genes in the wiki pathways
+
+To answer the next question I had to alter the number returned genesets
+;4. Change g:profiler settings so that you limit the size of the returned genesets. Make sure the returned genesets are between 5 and 200 genes in size. Did that change the results?
+:Yes, it appears that have altered the top result term for the first to data sources Go biological pathways and Reactome; however the top term in Wiki pathways remained the same
+
+;5. Which of the 4 ovarian cancer expression subtypes do you think this list represents?
+:To answer this question I needed to go over the different subtypes 
+: There are four main subtypes which are determined by the genes involved, these are known as immunoreactive, differentiated, proliferative, and mesenchymal subtypes.<ref>David P Cook, Barbara C Vanderhyden  Ovarian cancer and the evolution of subtype classifications using transcriptional profiling https://academic.oup.com/biolreprod/article/101/3/645/5513989#164370854</ref>
+:Based on the the large amount of genesets that we got from the query that resulted in immune related genes,(except for the Wiki pathways) I would say this list represents the immunoreactive subtype.
+
+;6. Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with in g:profiler?
+:Under query info under the included list the gene id ENSG00000105967 does show up and is anootated.
+
+
+== Conclusion and outlook ==
+*This was an interesting assignment, it required me figure out how the g:proflier worked, but it was interesting to see that if you get a random text file with a list of gens you can actually learn a lot about the gens represented.
+
+*Reactome and Go were similar when it came to results but the Wiki pathways diverged quite a bit in both number of genes and it wasn’t effect when I changed the number of genesets returned.
+
+*In the future understanding the use of tools such as g;profler can help with enrichment analysis on data.
+
+
+== Notes and References ==
+<references /> 
