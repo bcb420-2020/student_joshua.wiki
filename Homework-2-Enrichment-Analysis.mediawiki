@@ -3,7 +3,7 @@ __TOC__
 == Homework Enrichment Analysis==
 === Objective ===
 To practice enrichment analysis and get a feel fo the information it can give us
-Time estimated:  0.5h; taken ; date started: 2020-02-25; date completed: 2020-02-25
+Time estimated:  0.5h; taken 1h; date started: 2020-02-25; date completed: 2020-02-25
 == Progress ==
 
 === Running the Query ===
