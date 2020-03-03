@@ -1,0 +1,12 @@
+__TOC__
+
+== Assignment 2==
+=== Objective ===
+To understand Differential Gene expression and Preliminary ORA
+Time estimated:  4h; taken  h; date started: 2020-02-27; date completed:
+== Progress ==
+
+===Intial Progress=== 
+
+:I had to redo all of A1 because my initial Dataset wasn't good
+:The progress can be seen here [https://github.com/bcb420-2020/student_joshua/wiki/Assignment-1-Revision Assignment 1 Revisted]
