@@ -31,19 +31,19 @@ then we had to put together a new volume
 
 :To do this we followed the steps from Our previous Journal in [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry---DOCKER-Part-2 Docker Part 2]
  
-:The commands, however, were a bit different and I was not initially succesfull
+:The commands, however, were a bit different and I was not initially successful
 
 :I first tried to run: 
- docker run -v “/Users/username/DOCUMENTS/COURSES\(Winter\ 2020\)/BCB420//docker2 
- docker_fake:/home/bioc/rstudio/projects” -e PASSWORD=password -p 8787:8787 --add-host "localhost:###.###.###.###" 
- risserlin/em_base_image:em_testing 
+docker run -v “/Users/username/DOCUMENTS/COURSES\(Winter\ 2020\)/BCB420//docker2 
+docker_fake:/home/bioc/rstudio/projects” -e PASSWORD=password -p 8787:8787 --add-host "localhost:###.###.###.###" 
+risserlin/em_base_image:em_testing 
  
 :Where I replaced ###.###.###.### with my IP address, it didn't work
 I tried variations of this until finally I ran:
 
- docker run -e PASSWORD=password -v /Users/username/DOCUMENTS/COURSES\(Winter\ 
- 2020\)/BCB420//docker2:/home/bioc/rstudio/projects  -p 8787:8787 --add-host "localhost:###.###.###.###" 
- risserlin/em_base_image:em_testing
+docker run -e PASSWORD=password -v /Users/username/DOCUMENTS/COURSES\(Winter\ 
+2020\)/BCB420//docker2:/home/bioc/rstudio/projects  -p 8787:8787 --add-host "localhost:###.###.###.###" 
+risserlin/em_base_image:em_testing
 
 Which did work (I tried using a different port 8786 to run R in both my old volume and my new one and R wouldn't load in the browser so I changed the port back to 8787
 
