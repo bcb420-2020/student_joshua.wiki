@@ -1,0 +1,300 @@
+__TOC__
+
+== Assignment 3 ==
+=== Objective ===
+Assigment 3
+Time estimated:  5h; taken  20h; date started: 2020-03-27; date completed 2020-04-18:
+== Progress ==
+
+
+:In this data set I had to perform Enirhcment analysis and pathway analysis using GSEA and Cytoscape
+
+:I was able to use GSEA manually; however, because of how I did the earlier assignments I had Collapse and use the ftp.broadinstitute.org://pub/gsea/annotations_versioned/Human_ENSEMBL_Gene_ID_MSigDB.v7.0.chip to translate my rnk file files while running GSEA. 
+ 
+:I had to choose a new dataset for this assignment and redo A1 and A2 before I could start. this dataset had multiple files attached to it but I decided it would be best to stick with one test case because each of the various test cases they did yielded a different result. I decided to focus on splicing inhibitor isoginkgetin and how it affects the RNA exosome. In the paper they concluded that isoginkgetin has effects that are similar to RNA exosome inhibition <ref>Tseng CK Human Telomerase RNA Processing and Quality Control
+https://www.ncbi.nlm.nih.gov/pubmed/26628367 </ref>. The file format came with its own challenges unlike the previous datasets and the one we used in class when you extract the data the gene IDs become column 0 and can't be manipulated. So I had to use the following code 
+
+ tel_refd1 =read.delim(fnames[1],header=TRUE,
+                       check.names = FALSE)
+
+ tel_expd = read.delim(fnames[1],header=FALSE,
+                       check.names = FALSE)
+
+Then combine tel_red1 and tel_expd to create my data for use.
+
+:I attempted to use R to run GSEA but first, we needed a new docker since the current docker volume wouldn't support the some of the GSEA packages (I attempted to use fgsea befoe I saw the links on Quercus and it don't work very well)  
+
+:To start we had to first download the docker volume from [https://hub.docker.com/r/risserlin/em_base_image here]
+then we had to put together a new volume
+
+:To do this we followed the steps from Our previous Journal in [https://github.com/bcb420-2020/student_joshua/wiki/Journal-Entry---DOCKER-Part-2 Docker Part 2]
+ 
+:The commands, however, were a bit different and I was not initially succesfull
+
+:I first tried to run: 
+ docker run -v “/Users/username/DOCUMENTS/COURSES\(Winter\ 2020\)/BCB420//docker2 
+ docker_fake:/home/bioc/rstudio/projects” -e PASSWORD=password -p 8787:8787 --add-host "localhost:###.###.###.###" 
+ risserlin/em_base_image:em_testing 
+ 
+:Where I replaced ###.###.###.### with my IP address, it didn't work
+I tried variations of this until finally I ran:
+
+ docker run -e PASSWORD=password -v /Users/username/DOCUMENTS/COURSES\(Winter\ 
+ 2020\)/BCB420//docker2:/home/bioc/rstudio/projects  -p 8787:8787 --add-host "localhost:###.###.###.###" 
+ risserlin/em_base_image:em_testing
+
+Which did work (I tried using a different port 8786 to run R in both my old volume and my new one and R wouldn't load in the browser so I changed the port back to 8787
+
+Next, I attempted the code from [https://baderlab.github.io/Cytoscape_workflows/EnrichmentMapPipeline/Protocol2_createEM.html#2_create_enrichmentmap_-_automaticallly_from_r_using_cyrest here] to try and run GSEA and Cytoscape in R
+
+Here was my code:
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R 
+<div class="mw-collapsible-content">
+<source lang="R">
+#install required R and bioconductor packages
+tryCatch(expr = { library("RCurl")}, 
+         error = function(e) {  install.packages("RCurl")}, 
+         finally = library("RCurl"))
+
+#use library
+tryCatch(expr = { library("limma")}, 
+         error = function(e) { source("https://bioconductor.org/biocLite.R")
+           biocLite("limma")}, 
+         finally = library("limma"))
+tryCatch(expr = { library("Biobase")}, 
+         error = function(e) { source("https://bioconductor.org/biocLite.R")
+           biocLite("Biobase")}, 
+         finally = library("Biobase"))
+tryCatch(expr = { library("ggplot2")}, 
+         error = function(e) { install.packages("ggplot2")}, 
+         finally = library("ggplot2"))
+
+#For creating json and communicating with cytoscape
+tryCatch(expr = { library("httr")}, 
+         error = function(e) { install.packages("httr")}, 
+         finally = library("httr"))
+tryCatch(expr = { library("RJSONIO")}, 
+         error = function(e) { install.packages("RJSONIO")}, 
+         finally = library("RJSONIO"))
+
+
+
+#path to GSEA jar 
+# In order to run GSEA automatically you need to speciry the path to the gsea jar file.
+#With the latest release of gsea (4.0.2) they no longer release a bundled jar
+# and instead release a scriptted way to launch the gsea client.
+# specify the java version as 11 if you are using the later version gsea
+# the gsea_jar also needs to be the full path to the GSEA 4.0.2 directory that you
+# downloaded from GSEA. for example (/Users/johnsmith/GSEA_4.0.2/gsea-cli.sh)
+gsea_jar <- "/home/bioc/rstudio/GSEA_4.0.2/gsea-cli.sh"
+#java_version <- 11
+
+#Gsea takes a long time to run.  If you have already run GSEA manually or previously there is no need to re-run GSEA.  Make sure the 
+# gsea results are in the current directory and the notebook will be able to find them and use them.
+run_gsea = TRUE
+
+#navigate to the directory where you put the downloaded protocol files.
+working_dir <- getwd()
+
+# leave blank if you want the notebook to discover the gsea directory for itself
+#gsea_directory = paste(working_dir,"Mesen_vs_Immuno.GseaPreranked.1497635459262",sep="/") 
+#gsea_directory = params$gsea_directory
+
+analysis_name <- "analysis_"
+rnk_file <- file.path("data", "tel_exp.rnk")
+expression_file <- "expression_file"
+classes_file <- "classes_file"
+
+
+
+
+
+
+gmt_url = "http://download.baderlab.org/EM_Genesets/current_release/Human/symbol/"
+
+#list all the files on the server
+filenames = getURL(gmt_url)
+tc = textConnection(filenames)
+contents = readLines(tc)
+close(tc)
+
+#get the gmt that has all the pathways and does not include terms inferred from electronic annotations(IEA)
+#start with gmt file that has pathways only
+rx = gregexpr("(?<=<a href=\")(.*.GOBP_AllPathways_no_GO_iea.*.)(.gmt)(?=\">)",
+  contents, perl = TRUE)
+gmt_file = unlist(regmatches(contents, rx))
+
+dest_gmt_file <- file.path(working_dir,paste("Supplementary_Table3_",gmt_file,sep="") )
+
+download.file(
+    paste(gmt_url,gmt_file,sep=""),
+    destfile=dest_gmt_file
+)
+
+ 
+
+
+
+if(run_gsea){
+  
+  command <- paste( gsea_jar,  "GSEAPreRanked -gmx", dest_gmt_file, "-rnk" ,file.path(working_dir,rnk_file), 
+                   "-collapse true -chip ftp.broadinstitute.org://pub/gsea/annotations_versioned/Human_ENSEMBL_Gene_ID_MSigDB.v7.0.chip -nperm 1000 -scoring_scheme weighted -rpt_label ",analysis_name,
+                   "-plot_top_x 120 -rnd_seed 12345  -set_max 200 -set_min 15 -zip_report false -out" ,
+                   working_dir, " > gsea_output.txt",sep=" ")
+  
+  system(command)
+  }
+
+
+
+
+
+if(gsea_directory == "gsea_jar: /home/bioc/rstudio/GSEA_4.0.2/gsea-cli.sh"){
+  gsea_directories <- list.files(path = working_dir, pattern = "\\.GseaPreranked")
+
+  #get the details on the files
+  details = file.info(file.path(getwd(),working_dir,gsea_directories))
+  #order according to newest to oldest
+  details = details[with(details, order(as.POSIXct(mtime),decreasing = TRUE)), ]
+
+  #use the newest file:
+  gsea_output_dir <- row.names(details)[1]
+} else {
+  gsea_output_dir <- gsea_directory
+}
+
+
+
+
+## Attempt at Cytoscape Code
+# Basic settings
+port.number = 1234
+base.url = paste("http://localhost:", toString(port.number), "/v1", sep="")
+
+#print(base.url)
+
+version.url = paste(base.url, "version", sep="/")
+cytoscape.open = TRUE
+
+tryCatch(expr = { GET(version.url)}, 
+         error = function(e) { return (cytoscape.open = FALSE)}, finally =function(r){ return(cytoscape.open = TRUE)})
+
+if(!cytoscape.open){
+  #try and launch cytoscape
+ print("Cytoscape is not open.  Please launch cytoscape.")
+} else{
+  cytoscape.version =  GET(version.url)
+  cy.version = fromJSON(rawToChar(cytoscape.version$content))
+  print(cy.version)
+  
+}
+
+
+</source>
+ </div>
+ </div>
+
+I attempted to use GSEA but even after I was able to get the first bit to run I either A) had GSEA run and none of the genes reacher threshold which didn't make sense since I ran it manually and I was able to get results or
+B) It ran and seemed to work but after this part
+
+
+Code
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R 
+<div class="mw-collapsible-content">
+<source lang="R">
+
+if(gsea_directory == "gsea_jar: /home/bioc/rstudio/GSEA_4.0.2/gsea-cli.sh"){
+  gsea_directories <- list.files(path = working_dir, pattern = "\\.GseaPreranked")
+
+  #get the details on the files
+  details = file.info(file.path(getwd(),working_dir,gsea_directories))
+  #order according to newest to oldest
+  details = details[with(details, order(as.POSIXct(mtime),decreasing = TRUE)), ]
+
+  #use the newest file:
+  gsea_output_dir <- row.names(details)[1]
+} else {
+  gsea_output_dir <- gsea_directory
+}
+
+</source>
+ </div>
+ </div>
+
+
+I got this error:
+"Error: object 'gsea_directory' not found"
+
+This probably could have been fixed but the next error didn't seem to be solvable with my current knowledge
+
+For this piece of code
+
+code 
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+R 
+<div class="mw-collapsible-content">
+<source lang="R">
+# Basic settings
+port.number = 1234
+base.url = paste("http://localhost:", toString(port.number), "/v1", sep="")
+
+#print(base.url)
+
+version.url = paste(base.url, "version", sep="/")
+cytoscape.open = TRUE
+
+tryCatch(expr = { GET(version.url)}, 
+         error = function(e) { return (cytoscape.open = FALSE)}, finally =function(r){ return(cytoscape.open = TRUE)})
+
+if(!cytoscape.open){
+  #try and launch cytoscape
+ print("Cytoscape is not open.  Please launch cytoscape.")
+} else{
+  cytoscape.version =  GET(version.url)
+  cy.version = fromJSON(rawToChar(cytoscape.version$content))
+  print(cy.version)
+  
+}
+
+
+</source>
+ </div>
+ </div>
+
+
+:I got the first part to return false and this error
+"Error in curl::curl_fetch_memory(url, handle = handle) : Failed to connect to localhost port 1234: Connection refused"
+
+:After 5 hours I decided it was best to try and do everything manually
+
+:I did Cytoscape manually and everything went quite well I was able to get my results from when I ran GSEA and a lot of the clusters made sense based on the data.
+
+:I had to look up a couple of the process however to understand what they meant, for example, I had to look up the 
+
+:plk1 to understand pid plk1 signaling <ref>Genecards PLK1 Gene https://www.genecards.org/cgi-bin/carddisp.pl?gene=PLK1 </ref> a theme in my network. Turns out  plk1 is involved in cell cycle regulation which would make sense since the underlying goal was to understand telomerase RNA transcripts (htr) being affected by the RNA exosome. Cytoscape was interesting the pathway analysis yielded something the threshold and the rest of A2 didn't deliver: context. When certain genes or terms you expect to be lower or higher seeing the relation between gens and process can often provide elucidation to the actual biology of what is occurring and can make the counter initiative start to make sense. 
+ 
+:During the Dark Matter portion of the assignment, many of the gens didn't have any annotation but one that did was BCYRN1 which did have an annotation. It was a protein found inside a Crab-eating macaque's brain!<ref>UniProt UniProtKB - I7G5M5 (I7G5M5_MACFA) https://www.uniprot.org/uniprot/I7G5M5 </ref> the full name of the protein is "Macaca fascicularis brain cDNA clone: QflA-18095, similar to human brain cytoplasmic RNA 1, Bc1 analog (mouse) (BCYRN1) onchromosome 2, RefSeq: NR_001568.1". It didn't even have a good annotation score either despite having experimental evidence instead of being electronically generated!
+
+One reason I chose this dataset was I was interested in telomerase and how it plays into the Turritopsis dohrnii's (immortal jellyfish) ability to be biologically immortal<ref>Yui Matsumoto et al. Transcriptome Characterization of Reverse Development in Turritopsis dohrnii (Hydrozoa, Cnidaria) https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6893190/ </ref>. The paper, in the beginning, discussed the difference between yeast htr regulation and vertebrate htr regulation. For My BCB330 project, I am looking at an Acid Sensitive Ion Channels(ASICs) and their evolution from the very basal animal group placozoa. In the future looking at studies and using Cytoscape to understand how these network pathways are different in different species could be fascinating.
+
+
+
+
+
+
+== Conclusion and outlook ==
+*This assignment was the most difficult not only because I had to do A1, A2, and A3, but because the software and running R and downloading the needed packages was tough on the computer. It kept making noises and slowing down and sometimes even closing my browsers while I was working on R making some tasks last for hours simply because of run time. I often had to close Cystoscape and reopen it because things stopped working. The heatmap wasn't loading and I simply thought my code wasn't working but 20 minutes later it finally showed up!
+
+* Although I wasn't able to successfully run GSEA and Cytoscape in R I was able to apply what I learned in Docker and give it my best effort before finally moving on. Reading documentation and scouring the internet for clues as to what the errors were was pretty rewarding
+
+*During the Dark Matter portion, I had at one point all of my genes except for 2 show up as dark matter, I was able to fix the code and run my Dark matter successfully getting around 3,000 Dark matter genes which made much more sense.
+
+*Dark Matter was really cool and it was exciting to see all the things that haven't been annotated like monkey brain proteins!
+
+*Using Cytoscape I was able to create a very nice publication-ready figure which I was very proud of!
+
+== Notes and References ==
+<references /> 
