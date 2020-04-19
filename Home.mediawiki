@@ -24,4 +24,6 @@ Journal Entry - [https://github.com/bcb420-2020/student_joshua/wiki/KAAS-(KEGG-A
 
 Journal Entry -[https://github.com/bcb420-2020/student_joshua/wiki/Homework-2-Enrichment-Analysis Homework 2 Enrichment Anyalsis]
 
+Journal Entry -[https://github.com/bcb420-2020/student_joshua/wiki/Assignment-3 Assignment 3]
+
 == Insights ==
