@@ -66,11 +66,10 @@ plt.show()
  </div>
 
 :Author:jiminy_crist
- 
 :URL:[https://stackoverflow.com/questions/16132798/python-animation-graph/16133279 Python animation graph [closed]
-]
-<ref>jiminy_crist Python animation graph [closed]
+]<ref>jiminy_crist Python animation graph [closed]
  https://stackoverflow.com/questions/16132798/python-animation-graph/16133279 </ref>
+
 
 
 
