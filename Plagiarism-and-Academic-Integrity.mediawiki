@@ -5,17 +5,16 @@ __TOC__
 to understand giving proper credit, the Full disclosure Policy and know the resources to help avoid plagiarism.
 Time estimated:  0.5hr; taken  0.5; date started:2020-01-12; date completed:2020-04-18 
 == Progress ==
-====<Subgroup1>====
-
+=== General Notes ===
 ;Notes From <ref>Ruth Isserlin Chapter 5 Plagiarism and academic integrity
  https://bcb420-2020.github.io/General_course_prep/plagiarism.html </ref>
 :It is vital that you employ the full breath of knowledge that we have as a scientist and academic, but it is vital that you cite your sources and where you got this information from
 
 :The Full disclosure policy for this course is “ If it’s not your own, new idea, it has a source. All sources must be referenced.”
 
-: You can’t get credit for the same academic material twice which although a bit counter  intuitive since its your own idea you must cite yourself
+: You can’t get credit for the same academic material twice which although a bit counter-intuitive since it's your own idea you must cite yourself
 
-Citation examples
+===Citation examples===
 method from a publish article 
 
 Iosilevskii G. Forward flight of birds revisited. Part 1: aerodynamics and performance. 2014;1(2):140248.
