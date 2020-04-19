@@ -1,0 +1,65 @@
+__TOC__
+
+== Homework Practise using GSEA==
+=== Objective ===
+To practice using GSEA and get a feel fo the information it can give us
+Time estimated:  0.5h; taken 1h; date started: 2020-04-13; date completed: 2020-04-13
+== Progress ==
+
+=== Running the GSEA ===
+:Downlaoded the mesenchymal vs immuno rank file
+:Downlaoded the baderlab geneset from Febuary 1, 2020
+
+:Loaded the rank file into GSEA
+:Set the geneset database to the gmt file form the baderlab geneset
+:Set the maximum geneset size of 200
+:Set the minimum geneset size to 15
+:Set gene set permutation
+:Clicked run
+
+:I wasn’t sure if I could use a link to the geneset or I had to actually download it and use the pathname in my machine so I got a couple of errors the first couple times before I was able to successfully run GSEA.
+
+
+The path to the result summary is 
+file:///Users/username/gsea_home/output/apr13/my_analysis.GseaPreranked.1586762945399/index.html
+
+===QandA===
+Got some help from here <ref>GSEA Gene Set Enrichment Analysis (GSEA) User Guidegsea-msigdb.org/gsea/doc/GSEAUserGuideFrame.html?_Interpreting_GSEA_Results </ref>
+
+:1. The Maximum Size of a geneset is to make sure that we don’t pick genesets that have too many genes and may skew our results to incorporate too many processes or pathways and thus not highlight the specific nature of the genes in our rank file. The minimum geneset is to ensure that the genesets picked are not a bunch of very small genesets that contain very few or even individual genes where hyper narrow results wouldn't yield any useful information.
+
+:2 The top gene set For the Mesenchymal sub type is:ALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+
+The top genset for the Immunoreactive subtype is:
+HALLMARK_INTERFERON_ALPHA_RESPONSE  
+
+Mesenchymal sub type(ALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION)
+2.i. pvalue:0.0 ES:0.86477077 NES:2.6164994  FDR:0.000
+2.ii. Based off the tags in the leading edge in the there are (193 * 0.57) or about  110 genes
+2.iii. The top gene associated with this geneset is FBN1
+
+Immunoreactive subtype(HALLMARK_INTERFERON_ALPHA_RESPONSE)
+2.i. pvalue:0.0 ES:-0.8591561 NES:-2.9639635  FDR:0.000
+2.ii. Based off the tags in the leading edge in the there are (94 * 0.70) or about 66 genes
+2.iii. The top gene associated with this geneset is PROCR
+
+
+
+== Conclusion and outlook ==
+*I was able to run GSEA successfully and I’m a little more comfortable using it for A3 where we will have to use GSEA analysis
+
+*It took a while to get used to where everything is but the file setup and HTML files make everything really easy to navigate
+
+*GSEA is really tough on your computer!
+
+
+== Notes and References ==
+<references /> 
+
+
+
+
+
+
+
+
