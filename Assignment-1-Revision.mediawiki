@@ -10,10 +10,10 @@ Time estimated:  3h; taken  h; date started: 2020-01-21; date completed:
 
 :I could ask for the raw experimental values for samples and control and reference the paper they are talking about sample level data
 
-:Samples is number of runs they have done for each condition not number of genes tested for
+:Samples is the number of runs they have done for each condition not number of genes tested for
 
 :Technical replicates the number of runs(the same condition they did again)
-:Biological replicates number of conditions(like a control condition and a test condition)
+:Biological replicates a number of conditions(like a control condition and a test condition)
 
 :Although my initial data had HUGO values it didn’t have enough samples
 
